@@ -1,20 +1,272 @@
 
+
+
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title>My First Webpage</title>
+
+<title>Brand Ambassador Finder</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f2f2f2;
+}
+
+.container{
+    background:white;
+    width:600px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:15px;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+}
+
+table{
+    margin:20px auto;
+    border-collapse:collapse;
+    width:80%;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+}
+
+</style>
+
 </head>
 
-<body style="background-color: lightblue;">
 
-    <h1 style="color: darkblue;">Hello World</h1>
+<body>
 
-    <p style="font-size:20px;">
-        This is my first HTML webpage.
-    </p>
 
-    <button>Click Me</button>
+<div class="container">
+
+
+<h1>🏆 Brand Ambassador Finder</h1>
+
+
+<h3>Add Follower</h3>
+
+
+<input id="name" placeholder="Follower Name">
+
+<input id="likes" type="number" placeholder="Likes">
+
+
+<br>
+
+<button onclick="addFollower()">
+Add Follower
+</button>
+
+
+
+<h3>Follower List</h3>
+
+
+<table id="table">
+
+<tr>
+<th>Name</th>
+<th>Likes</th>
+</tr>
+
+</table>
+
+
+
+<hr>
+
+
+<h3>Find Ambassador</h3>
+
+
+<input id="minLikes" type="number" placeholder="Minimum Likes">
+
+
+<br>
+
+
+<button onclick="findAmbassador()">
+Find Ambassador
+</button>
+
+
+
+<div id="result"></div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let followers = [];
+
+let likes = [];
+
+
+
+function addFollower(){
+
+
+let name =
+document.getElementById("name").value;
+
+
+let like =
+Number(document.getElementById("likes").value);
+
+let table = document.getElementById("table");
+
+let newRow = table.insertRow(-1);
+
+let cell1 = newRow.insertCell(0);
+let cell2 = newRow.insertCell(1);
+
+cell1.innerHTML = name;
+cell2.innerHTML = like;
+
+
+followers.push(name);
+
+likes.push(like);
+
+
+
+
+document.getElementById("name").value="";
+
+document.getElementById("likes").value="";
+
+
+}
+
+
+
+
+function findAmbassador(){
+
+
+let minimum =
+Number(document.getElementById("minLikes").value);
+
+
+
+let best = -1;
+
+let second = -1;
+
+
+
+for(let i=0;i<likes.length;i++){
+
+
+if(likes[i] >= minimum){
+
+
+
+if(best == -1 || likes[i] > likes[best]){
+
+
+second = best;
+
+best = i;
+
+
+}
+
+else if(second == -1 || likes[i] > likes[second]){
+
+
+second = i;
+
+
+}
+
+
+}
+
+
+
+}
+
+
+
+let output = "";
+
+
+
+if(best == -1){
+
+
+output = "No eligible followers found";
+
+
+}
+
+else{
+
+
+output =
+"🏆 Brand Ambassador: "
++ followers[best]
++ " ("
++ likes[best]
++ " likes)<br><br>";
+
+
+
+if(second != -1){
+
+
+output +=
+"🥈 Backup Ambassador: "
++ followers[second]
++ " ("
++ likes[second]
++ " likes)";
+
+
+}
+
+
+}
+
+
+
+document.getElementById("result").innerHTML = output;
+
+
+}
+
+
+
+</script>
+
 
 </body>
 
